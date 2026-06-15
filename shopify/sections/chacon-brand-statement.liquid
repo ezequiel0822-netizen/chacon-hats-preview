@@ -1,0 +1,60 @@
+{%- comment -%}
+  Chacon Hats — Declaración de marca (sección Dawn, ADITIVA)
+  Bloque oscuro con el manifiesto 31 Hats. Texto editable desde el editor.
+{%- endcomment -%}
+
+<style>
+  #chacon-stmt-{{ section.id }} {
+    background: {{ section.settings.bg }};
+    color: {{ section.settings.text }};
+    padding: clamp(48px,8vw,104px) 24px;
+    text-align: center;
+  }
+  #chacon-stmt-{{ section.id }} .chacon-stmt__inner { max-width: 760px; margin: 0 auto; }
+  #chacon-stmt-{{ section.id }} .chacon-eyebrow {
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .22em; opacity: .6;
+  }
+  #chacon-stmt-{{ section.id }} h2 {
+    text-transform: uppercase; line-height: 1.04; margin: .5rem 0 0;
+    font-size: clamp(1.9rem,5vw,3.2rem); font-weight: 700;
+  }
+  #chacon-stmt-{{ section.id }} p {
+    font-size: clamp(1.05rem,2vw,1.3rem); font-weight: 300; opacity: .8; margin-top: 1.2rem;
+  }
+  #chacon-stmt-{{ section.id }} .chacon-btn {
+    display: inline-flex; margin-top: 2rem; padding: 15px 36px; font-size: .85rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .2em; text-decoration: none;
+    background: {{ section.settings.text }}; color: {{ section.settings.bg }};
+    border: 1.5px solid {{ section.settings.text }};
+  }
+</style>
+
+<div id="chacon-stmt-{{ section.id }}">
+  <div class="chacon-stmt__inner">
+    {%- if section.settings.eyebrow != blank -%}<span class="chacon-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <p>{{ section.settings.body }}</p>
+    {%- if section.settings.cta_label != blank -%}
+      <a class="chacon-btn" href="{{ section.settings.cta_url }}">{{ section.settings.cta_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Chacon · Declaración de marca",
+  "tag": "section",
+  "class": "chacon-section",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Fondo", "default": "#121212" },
+    { "type": "color", "id": "text", "label": "Texto", "default": "#ffffff" },
+    { "type": "text", "id": "eyebrow", "label": "Etiqueta", "default": "Sobre 31 Hats" },
+    { "type": "text", "id": "heading", "label": "Titular", "default": "No es una gorra. Es una declaración." },
+    { "type": "richtext", "id": "body", "label": "Párrafo",
+      "default": "<p>Nacimos para los que no quieren verse como nadie más. Cada modelo de 31 Hats se produce en tirada corta — cristales aplicados a mano, cromos, degradados y conceptos que no vas a encontrar en cadena. Diseño exclusivo, terminado premium y la certeza de que llevas algo que pocos tienen.</p>" },
+    { "type": "text", "id": "cta_label", "label": "Texto del botón", "default": "Explorar el catálogo" },
+    { "type": "url", "id": "cta_url", "label": "Enlace del botón" }
+  ],
+  "presets": [{ "name": "Chacon · Declaración de marca" }]
+}
+{% endschema %}

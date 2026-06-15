@@ -1,0 +1,49 @@
+/* =====================================================================
+   Chacon Hats — Polish OPCIONAL para el tema Dawn.
+   Toques ligeros y de bajo riesgo sobre la estética blanco/negro + Oswald.
+   Instalación: ver shopify/INSTALL.md (subir como asset e incluir en theme.liquid).
+   Si algo se ve raro, basta con quitar el <link>: no toca la lógica del tema.
+   ===================================================================== */
+
+/* Títulos un poco más "hype": mayúsculas y tracking controlado */
+.section-header h2,
+.title-wrapper h2,
+.product__title h1 {
+  text-transform: uppercase;
+  letter-spacing: .015em;
+}
+
+/* Botones: mayúsculas con buen tracking (mantiene colores del tema) */
+.button,
+.shopify-payment-button__button--unbranded {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 600;
+}
+
+/* Tarjetas de producto: swap de imagen más suave al pasar el cursor.
+   (Activa primero "Mostrar segunda imagen al pasar el cursor" en el editor.) */
+.card__media .media img.motion-reduce,
+.card__media .media img + img {
+  transition: opacity .45s ease, transform .6s ease;
+}
+.card-wrapper:hover .card__media .media img + img {
+  transform: scale(1.04);
+}
+
+/* Aspecto consistente de las fotos en el grid */
+.card__media .media { aspect-ratio: 1 / 1; }
+
+/* Barra de anuncio: ligeramente más marcada */
+.announcement-bar__message {
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: .78rem;
+}
+
+/* Etiqueta "Agotado" con más presencia */
+.card__badge .badge {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 600;
+}

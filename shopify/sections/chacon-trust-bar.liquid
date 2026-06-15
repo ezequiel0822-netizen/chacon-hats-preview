@@ -1,0 +1,86 @@
+{%- comment -%}
+  Chacon Hats — Barra de confianza (sección Dawn, ADITIVA)
+  Añádela desde el editor de temas: "Añadir sección" > "Chacon · Barra de confianza".
+  Autónoma: no depende de otros archivos. Respeta blanco/negro + Oswald del tema.
+{%- endcomment -%}
+
+<style>
+  #chacon-trust-{{ section.id }} {
+    border-top: 1px solid rgba(18,18,18,.12);
+    border-bottom: 1px solid rgba(18,18,18,.12);
+  }
+  #chacon-trust-{{ section.id }} .chacon-trust__grid {
+    display: grid; grid-template-columns: 1fr; max-width: 1280px; margin: 0 auto;
+  }
+  #chacon-trust-{{ section.id }} .chacon-trust__item {
+    display: flex; align-items: center; gap: 12px; justify-content: center;
+    padding: 18px 24px; border-bottom: 1px solid rgba(18,18,18,.07);
+  }
+  #chacon-trust-{{ section.id }} .chacon-trust__item:last-child { border-bottom: 0; }
+  #chacon-trust-{{ section.id }} .chacon-trust__item svg { width: 24px; height: 24px; flex: none; }
+  #chacon-trust-{{ section.id }} b { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+  #chacon-trust-{{ section.id }} span { font-size: .74rem; opacity: .65; }
+  @media (min-width: 760px) {
+    #chacon-trust-{{ section.id }} .chacon-trust__grid { grid-template-columns: repeat({{ section.blocks.size }}, 1fr); }
+    #chacon-trust-{{ section.id }} .chacon-trust__item { border-bottom: 0; border-right: 1px solid rgba(18,18,18,.07); }
+    #chacon-trust-{{ section.id }} .chacon-trust__item:last-child { border-right: 0; }
+  }
+</style>
+
+<div id="chacon-trust-{{ section.id }}">
+  <div class="chacon-trust__grid">
+    {%- for block in section.blocks -%}
+      <div class="chacon-trust__item" {{ block.shopify_attributes }}>
+        {%- case block.settings.icon -%}
+          {%- when 'ship' -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3h13v13H1z"/><path d="M14 8h5l3 3v5h-8z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg>
+          {%- when 'lock' -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          {%- else -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        {%- endcase -%}
+        <div>
+          <b>{{ block.settings.title | escape }}</b>
+          <span>{{ block.settings.subtitle | escape }}</span>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Chacon · Barra de confianza",
+  "tag": "section",
+  "class": "chacon-section",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Elemento",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ícono", "default": "ship",
+          "options": [
+            { "value": "ship", "label": "Envío" },
+            { "value": "lock", "label": "Pago seguro" },
+            { "value": "globe", "label": "Cobertura" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Título", "default": "Envío gratis" },
+        { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "En compras desde $2,800" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Chacon · Barra de confianza",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "ship", "title": "Envío gratis", "subtitle": "En compras desde $2,800" } },
+        { "type": "item", "settings": { "icon": "lock", "title": "Pago seguro", "subtitle": "Amex · Mastercard · Visa" } },
+        { "type": "item", "settings": { "icon": "globe", "title": "Envíos a todo México", "subtitle": "Rastreo en cada pedido" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

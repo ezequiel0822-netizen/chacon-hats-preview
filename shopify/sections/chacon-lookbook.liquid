@@ -1,0 +1,78 @@
+{%- comment -%}
+  Chacon Hats — Lookbook / tira de imágenes (sección Dawn, ADITIVA)
+  Carrusel horizontal con scroll-snap. Sube imágenes desde el editor de temas.
+{%- endcomment -%}
+
+<style>
+  #chacon-look-{{ section.id }} { padding: clamp(40px,7vw,88px) 0; }
+  #chacon-look-{{ section.id }} .chacon-look__head {
+    max-width: 1280px; margin: 0 auto 24px; padding: 0 24px;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap;
+  }
+  #chacon-look-{{ section.id }} .chacon-eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .22em; opacity: .6; }
+  #chacon-look-{{ section.id }} h2 { text-transform: uppercase; font-weight: 700; font-size: clamp(1.6rem,4vw,2.4rem); margin: .3rem 0 0; }
+  #chacon-look-{{ section.id }} .chacon-look__link { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; text-decoration: none; color: inherit; border-bottom: 1.5px solid currentColor; padding-bottom: 3px; }
+  #chacon-look-{{ section.id }} .chacon-look__strip {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 24px 6px;
+    max-width: 1280px; margin: 0 auto; -webkit-overflow-scrolling: touch;
+  }
+  #chacon-look-{{ section.id }} figure { margin: 0; scroll-snap-align: start; position: relative; aspect-ratio: 4/5; overflow: hidden; background: #f4f4f4; }
+  #chacon-look-{{ section.id }} img { width: 100%; height: 100%; object-fit: cover; }
+  #chacon-look-{{ section.id }} figcaption {
+    position: absolute; left: 14px; bottom: 12px; color: #fff; font-size: .72rem;
+    font-weight: 600; text-transform: uppercase; letter-spacing: .16em; text-shadow: 0 1px 8px rgba(0,0,0,.6);
+  }
+  @media (min-width: 760px) { #chacon-look-{{ section.id }} .chacon-look__strip { grid-auto-columns: 32%; } }
+</style>
+
+<div id="chacon-look-{{ section.id }}">
+  <div class="chacon-look__head">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<span class="chacon-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <h2>{{ section.settings.heading | escape }}</h2>
+    </div>
+    {%- if section.settings.link_label != blank -%}
+      <a class="chacon-look__link" href="{{ section.settings.link_url }}">{{ section.settings.link_label | escape }}</a>
+    {%- endif -%}
+  </div>
+  <div class="chacon-look__strip">
+    {%- for block in section.blocks -%}
+      <figure {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: block.settings.caption }}
+        {%- else -%}
+          {{ 'product-apparel-1' | placeholder_svg_tag }}
+        {%- endif -%}
+        {%- if block.settings.caption != blank -%}<figcaption>{{ block.settings.caption | escape }}</figcaption>{%- endif -%}
+      </figure>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Chacon · Lookbook",
+  "tag": "section",
+  "class": "chacon-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Etiqueta", "default": "Lookbook" },
+    { "type": "text", "id": "heading", "label": "Titular", "default": "Cómo se llevan" },
+    { "type": "text", "id": "link_label", "label": "Texto del enlace", "default": "@chacon_hatss" },
+    { "type": "url", "id": "link_url", "label": "Enlace (Instagram)" }
+  ],
+  "blocks": [
+    {
+      "type": "shot",
+      "name": "Imagen",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen (vertical 4:5)" },
+        { "type": "text", "id": "caption", "label": "Texto sobre la imagen" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Chacon · Lookbook", "blocks": [ { "type": "shot" }, { "type": "shot" }, { "type": "shot" } ] }
+  ]
+}
+{% endschema %}
